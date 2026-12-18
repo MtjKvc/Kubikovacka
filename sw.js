@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kubirovacka-smrek-v3';
+const CACHE_NAME = 'kubirovacka-smrek-v4';
 const ASSETS = [
   './',
   './index.html',

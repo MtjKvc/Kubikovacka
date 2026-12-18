@@ -747,12 +747,28 @@
       background: var(--primary-soft);
     }
 
+    tbody tr.guide-row td:not(.cell-exact) {
+      background: rgba(22, 51, 38, 0.055);
+    }
+
+    body.dark tbody tr.guide-row td:not(.cell-exact) {
+      background: rgba(110, 231, 183, 0.06);
+    }
+
+    td.guide-col:not(.cell-exact) {
+      background: rgba(22, 51, 38, 0.055);
+    }
+
+    body.dark td.guide-col:not(.cell-exact) {
+      background: rgba(110, 231, 183, 0.06);
+    }
+
     tbody tr.row-match td {
-      background: var(--primary-soft);
+      background: var(--primary-soft) !important;
     }
 
     th.col-match, td.col-match {
-      background: var(--primary-soft);
+      background: var(--primary-soft) !important;
       color: var(--text);
     }
 
@@ -1389,7 +1405,7 @@
     const SPRUCE_P0 = 0.57723;
     const SPRUCE_P1 = 0.006897;
     const SPRUCE_P2 = 1.3123;
-    const STANDARD_LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+    const STANDARD_LENGTHS = Array.from({ length: 28 }, (_, i) => i + 2); // 2 m až 29 m (podľa vreckovej tabuľky STN 48 0009)
     const VAT_RATE = 0.23;
 
     const STORAGE_LOGS = 'kubirovacka_smrek_logs_v2';
@@ -1418,7 +1434,8 @@
     // --- Math & formatting ---
     function calcDoubleBarkCm(diamCm) {
       if (diamCm <= 0) return 0;
-      return SPRUCE_P0 + SPRUCE_P1 * Math.pow(diamCm, SPRUCE_P2);
+      // Podľa STN 48 0009 sa dvojnásobná hrúbka kôry (2k) zaokrúhľuje na 0,1 cm (1 mm)
+      return Math.round((SPRUCE_P0 + SPRUCE_P1 * Math.pow(diamCm, SPRUCE_P2)) * 10) / 10;
     }
 
     function calcExactVolume(lenM, diamCm, norm = state.norm) {
@@ -1971,12 +1988,15 @@
 
         for (const l of lens) {
           const isRow = !isNaN(searchLVal) && l === searchLVal;
-          html += `<tr data-l="${l}" class="${isRow ? 'row-match' : ''}"><td>${fmtNum(l)} m</td>`;
+          const isGuideRow = l % 5 === 0;
+          const rowCls = [isGuideRow ? 'guide-row' : '', isRow ? 'row-match' : ''].filter(Boolean).join(' ');
+          html += `<tr data-l="${l}" class="${rowCls}"><td>${fmtNum(l)} m</td>`;
           for (const d of diams) {
             const isCol = !isNaN(searchDVal) && d === searchDVal;
             const isExact = isRow && isCol;
+            const isGuideCol = d % 5 === 0;
             const v = calcTabVolume(l, d, state.norm);
-            const cls = ['cell-val', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
+            const cls = ['cell-val', isGuideCol ? 'guide-col' : '', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
             html += `<td class="${cls}" data-d="${d}" data-l="${l}" onclick="selectTableCell(${d}, ${l})">${fmt(v, 2)}</td>`;
           }
           html += '</tr>';
@@ -1992,12 +2012,15 @@
 
         for (const d of diams) {
           const isRow = !isNaN(searchDVal) && d === searchDVal;
-          html += `<tr data-d="${d}" class="${isRow ? 'row-match' : ''}"><td>${fmtNum(d)} cm</td>`;
+          const isGuideRow = d % 5 === 0;
+          const rowCls = [isGuideRow ? 'guide-row' : '', isRow ? 'row-match' : ''].filter(Boolean).join(' ');
+          html += `<tr data-d="${d}" class="${rowCls}"><td>${fmtNum(d)} cm</td>`;
           for (const l of lens) {
             const isCol = !isNaN(searchLVal) && l === searchLVal;
             const isExact = isRow && isCol;
+            const isGuideCol = l % 5 === 0;
             const v = calcTabVolume(l, d, state.norm);
-            const cls = ['cell-val', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
+            const cls = ['cell-val', isGuideCol ? 'guide-col' : '', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
             html += `<td class="${cls}" data-d="${d}" data-l="${l}" onclick="selectTableCell(${d}, ${l})">${fmt(v, 2)}</td>`;
           }
           html += '</tr>';
