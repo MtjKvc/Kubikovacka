@@ -1,11 +1,11 @@
 {
   "name": "Kubírovačka – Smrek",
   "short_name": "Kubírovačka",
-  "description": "Offline tabuľky a výpočet objemu smrekovej guľatiny.",
+  "description": "Offline kubíkovacie tabuľky (STN 48 0009 / 48 0007) a súpis smrekovej guľatiny pre pilčíkov.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3f6f4",
-  "theme_color": "#1e3a2f",
+  "background_color": "#f1f5f2",
+  "theme_color": "#163326",
   "lang": "sk",
   "icons": [
     {

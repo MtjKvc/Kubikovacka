@@ -2,465 +2,2053 @@
 <html lang="sk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#1e3a2f">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#163326">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kubírovačka">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon.svg">
-  <title>Kubírovačka – Smrek</title>
+  <title>Kubírovačka – Smrek (STN 48 0009)</title>
   <style>
     :root {
-      --bg: #f3f6f4;
+      --bg: #f1f5f2;
       --card: #ffffff;
-      --primary: #1e3a2f;
-      --primary-light: #2d5a48;
+      --card-alt: #f7faf8;
+      --primary: #163326;
+      --primary-hover: #1f4735;
+      --primary-soft: #e6f2ec;
+      --primary-border: #a7cbb8;
       --accent: #d97706;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --accent-soft: #fef3c7;
+      --accent-text: #92400e;
+      --text: #0f172a;
+      --muted: #52606d;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
       --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --danger-border: #fecaca;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+
+    body.dark {
+      --bg: #0c1411;
+      --card: #15211c;
+      --card-alt: #1b2b24;
+      --primary: #2d6a4f;
+      --primary-hover: #388161;
+      --primary-soft: #173327;
+      --primary-border: #2d6a4f;
+      --accent: #f59e0b;
+      --accent-soft: #3b2a0e;
+      --accent-text: #fcd34d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --border-soft: #24352d;
+      --danger: #f87171;
+      --danger-soft: #3a1919;
+      --danger-border: #7f1d1d;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
     }
+
+    body {
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* HEADER */
     header {
-      background: var(--primary);
+      background: #163326;
       color: #fff;
-      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      justify-content: space-between;
+      gap: 10px;
     }
-    header h1 {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
       margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.08rem;
+      font-weight: 800;
       letter-spacing: 0.2px;
+      white-space: nowrap;
     }
-    header span {
-      font-size: 0.8rem;
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #a7cbb8;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .total-pill {
       background: rgba(255,255,255,0.16);
-      padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 7px 12px;
       border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
+
+    .total-pill:active {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* NORM SWITCHER BAR */
+    .norm-bar-wrap {
+      background: var(--card);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .norm-bar {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .norm-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .norm-btn small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .norm-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* LAYOUT */
     .container {
-      max-width: 560px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 12px;
     }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .calc-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
     .card {
       background: var(--card);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 14px;
       margin-bottom: 12px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-      border: 1px solid #e5e7eb;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-soft);
     }
-    .label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 8px;
-      display: block;
-      letter-spacing: 0.4px;
+
+    .calc-grid .card:last-child {
+      margin-bottom: 0;
     }
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-bottom: 10px;
     }
-    .chip {
-      padding: 12px 4px;
-      border-radius: 12px;
+
+    .label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      display: block;
+      margin: 0;
+    }
+
+    .mini-toggle {
+      padding: 6px 10px;
+      border-radius: 999px;
       border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 1rem;
-      font-weight: 700;
+      background: var(--card-alt);
       color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
     }
+
+    .mini-toggle.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    /* CHIPS */
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      padding: 11px 4px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 46px;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
     .chip.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    .row-input {
+
+    /* STEPPERS & INPUTS */
+    .stepper-row {
       display: flex;
-      gap: 8px;
-      align-items: center;
+      gap: 6px;
+      align-items: stretch;
     }
-    .row-input input {
-      flex: 1;
-      font-size: 1.4rem;
-      font-weight: 700;
-      padding: 12px;
+
+    .step-btn {
+      min-width: 48px;
+      height: 52px;
+      padding: 0 8px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
-      text-align: center;
-      width: 100%;
+      background: var(--card-alt);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .step-btn {
-      width: 52px;
+
+    .step-btn:active {
+      background: var(--border-soft);
+      transform: scale(0.96);
+    }
+
+    .num-input {
+      flex: 1;
+      min-width: 0;
       height: 52px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      padding: 8px 10px;
       border-radius: 12px;
-      border: none;
-      background: #e5e7eb;
-      font-size: 1.4rem;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      text-align: center;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .cross-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .cross-x {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .cross-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      background: var(--card-alt);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+    }
+
+    /* RESULT BOX */
+    .result-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .result-val {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+
+    body.dark .result-val {
+      color: #6ee7b7;
+    }
+
+    .result-exact {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .result-bark {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--card);
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+    }
+
+    .result-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-pill {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .meta-pill span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
       font-weight: 700;
+    }
+
+    .meta-pill strong {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    /* ADD CONTROLS */
+    .sortiment-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .tag-btn {
+      flex: 1;
+      min-width: 72px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tag-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .add-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--card-alt);
+      overflow: hidden;
+    }
+
+    .qty-box button {
+      width: 42px;
+      height: 54px;
+      border: none;
+      background: transparent;
+      font-size: 1.3rem;
+      font-weight: 800;
       color: var(--text);
       cursor: pointer;
     }
-    .result-box {
-      background: #eef5f1;
-      border: 1.5px solid #b7d3c4;
-      border-radius: 14px;
-      padding: 14px;
+
+    .qty-box span {
+      min-width: 44px;
       text-align: center;
-      margin-top: 12px;
-    }
-    .result-val {
-      font-size: 2.3rem;
       font-weight: 800;
-      color: var(--primary);
-      line-height: 1.1;
+      font-size: 1rem;
     }
-    .result-sub {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+
     .btn-primary {
       width: 100%;
-      margin-top: 12px;
-      padding: 15px;
+      min-height: 54px;
+      padding: 14px 16px;
       border-radius: 14px;
       border: none;
       background: var(--primary);
       color: #fff;
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(22, 51, 38, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
       cursor: pointer;
     }
-    .btn-primary:active { transform: scale(0.99); }
+
     .btn-secondary {
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-alt);
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--text);
       cursor: pointer;
     }
+
     .btn-danger {
-      background: #fee2e2;
+      background: var(--danger-soft);
       color: var(--danger);
-      border: 1px solid #fecaca;
+      border-color: var(--danger-border);
     }
+
+    /* TABLE & SEARCH TAB */
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    @media (max-width: 420px) {
+      .search-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-clear-btn {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .field-group input {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 6px 8px;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-hit {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-hit-val {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--accent-text);
+      line-height: 1.1;
+    }
+
+    .search-hit-sub {
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 60vh;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    thead th {
+      background: #163326;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      font-weight: 800;
+    }
+
+    thead th:first-child {
+      left: 0;
+      z-index: 20;
+    }
+
+    tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: var(--card-alt);
+      font-weight: 800;
+      color: var(--primary);
+      border-right: 2px solid var(--border);
+    }
+
+    body.dark tbody td:first-child {
+      color: #6ee7b7;
+    }
+
+    tbody td.cell-val {
+      cursor: pointer;
+    }
+
+    tbody td.cell-val:hover {
+      background: var(--primary-soft);
+    }
+
+    tbody tr.row-match td {
+      background: var(--primary-soft);
+    }
+
+    th.col-match, td.col-match {
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    thead th.col-match {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    td.cell-exact {
+      background: var(--accent) !important;
+      color: #fff !important;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 2px #fff;
+    }
+
+    /* LIST / SUMMARY TAB */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--card-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-box.highlight {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .stat-box.highlight strong {
+      color: var(--primary);
+    }
+
+    body.dark .stat-box.highlight strong {
+      color: #6ee7b7;
+    }
+
+    .price-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .price-summary {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .price-total {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    body.dark .price-total {
+      color: #6ee7b7;
+    }
+
+    .breakdown-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .breakdown-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
     .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 10px 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--border-soft);
     }
-    .list-item:last-child { border-bottom: none; }
-    .table-wrap {
-      overflow-x: auto;
-      max-height: 60vh;
+
+    .list-item:last-child {
+      border-bottom: none;
     }
-    table {
+
+    .item-main {
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .item-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    body.dark .badge {
+      color: #6ee7b7;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .item-vol {
+      text-align: right;
+      margin-right: 4px;
+    }
+
+    .item-vol strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .item-vol small {
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .small-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-alt);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .small-btn.del {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions-row button {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .text-input {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
+      height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
     }
-    th, td {
-      padding: 8px 6px;
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* RECENT MINI LIST ON CALC TAB */
+    .recent-empty {
+      color: var(--muted);
+      font-size: 0.86rem;
       text-align: center;
-      border-bottom: 1px solid #e5e7eb;
+      padding: 12px 0;
+      margin: 0;
     }
-    th {
-      background: var(--primary);
-      color: #fff;
-      position: sticky;
-      top: 0;
-    }
+
+    /* BOTTOM NAV */
     .tab-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #fff;
-      border-top: 1px solid #e5e7eb;
+      background: var(--card);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      z-index: 30;
+      z-index: 40;
       padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
     }
+
     .tab-btn {
-      padding: 12px 6px;
+      padding: 11px 6px;
       border: none;
+      border-top: 3px solid transparent;
       background: transparent;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.86rem;
+      font-weight: 800;
       color: var(--muted);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
+
     .tab-btn.active {
       color: var(--primary);
-      border-top: 3px solid var(--primary);
+      border-top-color: var(--primary);
     }
-    .hidden { display: none !important; }
-    .actions-row {
+
+    body.dark .tab-btn.active {
+      color: #6ee7b7;
+      border-top-color: #6ee7b7;
+    }
+
+    .tab-count {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
       display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+      max-width: calc(100vw - 24px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .info-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Kubírovačka – Smrek</h1>
-    <span id="totalBadge">0.00 m³</span>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌲</div>
+        <div>
+          <h1>Kubírovačka – Smrek</h1>
+          <span class="brand-sub" id="headerNormSub">STN 48 0009 · s kôrou → objem bez kôry</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="total-pill" id="totalBadge" onclick="switchTabByName('list')" title="Otvoriť súpis">0 ks · 0,00 m³</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Prepnúť svetlý / tmavý režim" aria-label="Prepnúť režim">☀️</button>
+      </div>
+    </div>
   </header>
 
-  <div class="container">
-    <!-- TAB 1: KALKULACKA -->
-    <div id="tab-calc">
-      <div class="card">
-        <span class="label">Dĺžka kmeňa (m)</span>
-        <div class="chips" id="lengthChips">
-          <button class="chip" data-len="3">3 m</button>
-          <button class="chip active" data-len="4">4 m</button>
-          <button class="chip" data-len="5">5 m</button>
-          <button class="chip" data-len="6">6 m</button>
-          <button class="chip" data-len="8">8 m</button>
-          <button class="chip" data-len="10">10 m</button>
-          <button class="chip" data-len="12">12 m</button>
-          <button class="chip" data-len="custom">Iná</button>
-        </div>
-        <div class="row-input">
-          <button class="step-btn" onclick="stepLen(-1)">−</button>
-          <input type="number" id="lenInput" value="4" min="1" max="30" step="0.5" inputmode="decimal">
-          <button class="step-btn" onclick="stepLen(1)">+</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="label">Stredová hrúbka bez kôry / s kôrou (cm)</span>
-        <div class="row-input">
-          <button class="step-btn" onclick="stepDiam(-1)">−</button>
-          <input type="number" id="diamInput" value="30" min="8" max="120" step="1" inputmode="numeric">
-          <button class="step-btn" onclick="stepDiam(1)">+</button>
-        </div>
-        <div class="result-box">
-          <div class="result-val" id="resVal">0.28 m³</div>
-          <div class="result-sub" id="resSub">Huberov vzorec • 4 m × 30 cm</div>
-        </div>
-        <button class="btn-primary" onclick="addLog()">+ Pridať do súpisu</button>
-      </div>
-    </div>
-
-    <!-- TAB 2: SUPIS -->
-    <div id="tab-list" class="hidden">
-      <div class="card">
-        <span class="label">Cena za 1 m³ (€) – voliteľné</span>
-        <input type="number" id="priceInput" value="80" min="0" step="1" inputmode="decimal" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--border);font-size:1.1rem;font-weight:700;" oninput="renderList()">
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong id="summaryText">Spolu: 0 ks | 0.00 m³</strong>
-          <strong id="priceText" style="color:var(--primary);">0.00 €</strong>
-        </div>
-        <div id="logsContainer"></div>
-        <div class="actions-row">
-          <button class="btn-secondary" onclick="shareList()">Zdieľať / Kopírovať</button>
-          <button class="btn-secondary btn-danger" onclick="clearList()">Vymazať všetko</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 3: TABULKA -->
-    <div id="tab-table" class="hidden">
-      <div class="card">
-        <span class="label">Rýchla tabuľka – Smrek (m³)</span>
-        <div class="table-wrap">
-          <table id="kubTable"></table>
-        </div>
-      </div>
+  <div class="norm-bar-wrap">
+    <div class="norm-bar" role="group" aria-label="Spôsob merania">
+      <button class="norm-btn active" id="normSkBtn" onclick="setNorm('sk')">
+        S kôrou (STN 48 0009)
+        <small>Odpočet kôry smreka · v lese</small>
+      </button>
+      <button class="norm-btn" id="normBkBtn" onclick="setNorm('bk')">
+        Bez kôry (STN 48 0007)
+        <small>Čistý Huber · odkôrené</small>
+      </button>
     </div>
   </div>
 
-  <nav class="tab-bar">
-    <button class="tab-btn active" onclick="switchTab('calc', this)">Výpočet</button>
-    <button class="tab-btn" onclick="switchTab('list', this)">Súpis</button>
-    <button class="tab-btn" onclick="switchTab('table', this)">Tabuľka</button>
+  <main class="container">
+    <!-- TAB 1: VYPOCET -->
+    <section id="tab-calc">
+      <div class="calc-grid">
+        <div>
+          <!-- Dĺžka L -->
+          <div class="card">
+            <div class="card-header">
+              <span class="label">Dĺžka výrezu L (m)</span>
+              <span style="font-size:0.76rem;color:var(--muted);">zaokrúhliť nadol na dm</span>
+            </div>
+            <div class="chips" id="lengthChips">
+              <button class="chip" data-len="2">2 m</button>
+              <button class="chip" data-len="3">3 m</button>
+              <button class="chip active" data-len="4">4 m</button>
+              <button class="chip" data-len="5">5 m</button>
+              <button class="chip" data-len="6">6 m</button>
+              <button class="chip" data-len="8">8 m</button>
+              <button class="chip" data-len="10">10 m</button>
+              <button class="chip" data-len="12">12 m</button>
+            </div>
+            <div class="stepper-row">
+              <button class="step-btn" onclick="stepLen(-0.5)">−0,5</button>
+              <button class="step-btn" onclick="stepLen(-0.1)">−0,1</button>
+              <input type="number" class="num-input" id="lenInput" value="4" min="0.5" max="30" step="0.1" inputmode="decimal" aria-label="Dĺžka v metroch">
+              <button class="step-btn" onclick="stepLen(0.1)">+0,1</button>
+              <button class="step-btn" onclick="stepLen(0.5)">+0,5</button>
+            </div>
+          </div>
+
+          <!-- Stredová hrúbka d -->
+          <div class="card">
+            <div class="card-header">
+              <span class="label" id="diamLabel">Stredový priemer d s kôrou (cm)</span>
+              <button class="mini-toggle" id="crossToggleBtn" onclick="toggleCrossMode()">Krížové d₁ × d₂</button>
+            </div>
+
+            <div id="singleDiamWrap">
+              <div class="chips" id="diamChips">
+                <button class="chip" data-diam="15">15</button>
+                <button class="chip" data-diam="20">20</button>
+                <button class="chip" data-diam="25">25</button>
+                <button class="chip active" data-diam="30">30</button>
+                <button class="chip" data-diam="35">35</button>
+                <button class="chip" data-diam="40">40</button>
+                <button class="chip" data-diam="45">45</button>
+                <button class="chip" data-diam="50">50</button>
+              </div>
+              <div class="stepper-row">
+                <button class="step-btn" onclick="stepDiam(-5)">−5</button>
+                <button class="step-btn" onclick="stepDiam(-1)">−1</button>
+                <input type="number" class="num-input" id="diamInput" value="30" min="7" max="120" step="1" inputmode="numeric" aria-label="Stredový priemer v centimetroch">
+                <button class="step-btn" onclick="stepDiam(1)">+1</button>
+                <button class="step-btn" onclick="stepDiam(5)">+5</button>
+              </div>
+            </div>
+
+            <div id="crossDiamWrap" class="hidden">
+              <div class="cross-grid">
+                <div class="field-group">
+                  <label for="d1Input">Priemer d₁ (cm)</label>
+                  <input type="number" id="d1Input" value="30" min="7" max="120" step="1" inputmode="numeric">
+                </div>
+                <span class="cross-x">×</span>
+                <div class="field-group">
+                  <label for="d2Input">Priemer d₂ (cm)</label>
+                  <input type="number" id="d2Input" value="31" min="7" max="120" step="1" inputmode="numeric">
+                </div>
+              </div>
+              <div class="cross-info" id="crossInfo">Priemer podľa STN (nadol na celé cm): <strong>30 cm</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pravý stĺpec na desktope: Výsledok + Pridať + Posledné kusy -->
+        <div>
+          <div class="card">
+            <div class="result-box">
+              <div class="result-val" id="resVal">0,26 m³</div>
+              <div class="result-exact" id="resExact">Presne: 0,261 m³ · 4 m × 30 cm</div>
+              <div class="result-bark" id="resBark">Kôra smrek: −1,2 cm → 28,8 cm bez kôry</div>
+              <div class="result-meta">
+                <div class="meta-pill">
+                  <span id="resPriceLabel">Cena / ks</span>
+                  <strong id="resPrice">35,10 €</strong>
+                </div>
+                <div class="meta-pill">
+                  <span>Hmotnosť (surový)</span>
+                  <strong id="resWeight">~208 kg</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="sortiment-row" id="sortimentRow" role="group" aria-label="Sortiment">
+              <button class="tag-btn active" data-tag="Guľatina">Guľatina</button>
+              <button class="tag-btn" data-tag="Vláknina">Vláknina</button>
+              <button class="tag-btn" data-tag="Palivo">Palivo</button>
+              <button class="tag-btn" data-tag="">Bez triedy</button>
+            </div>
+
+            <div class="add-row">
+              <div class="qty-box" aria-label="Počet kusov">
+                <button onclick="stepQty(-1)" aria-label="Menej kusov">−</button>
+                <span id="qtyDisplay">1 ks</span>
+                <button onclick="stepQty(1)" aria-label="Viac kusov">+</button>
+              </div>
+              <button class="btn-primary" onclick="addLogFromCalc()">+ Pridať do súpisu</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="label">Posledné pridané kusy</span>
+              <button class="mini-toggle" onclick="switchTabByName('list')">Celý súpis →</button>
+            </div>
+            <div id="recentLogs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TABULKA + PRESNE VYHLADAVANIE -->
+    <section id="tab-table" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <span class="label">Presné vyhľadávanie podľa d a L</span>
+          <span style="font-size:0.76rem;color:var(--muted);" id="tableNormLabel">STN 48 0009 (s kôrou)</span>
+        </div>
+        <div class="search-grid">
+          <div class="field-group">
+            <label for="searchD">Priemer d (cm)</label>
+            <input type="number" id="searchD" placeholder="napr. 32" min="7" max="120" step="1" inputmode="numeric">
+          </div>
+          <div class="field-group">
+            <label for="searchL">Dĺžka L (m)</label>
+            <input type="number" id="searchL" placeholder="napr. 4" min="0.5" max="30" step="0.1" inputmode="decimal">
+          </div>
+          <button class="btn-secondary search-clear-btn" style="height:46px;" onclick="clearTableSearch()">Vymazať</button>
+        </div>
+
+        <div id="searchHitBox" class="search-hit hidden">
+          <div>
+            <div class="search-hit-val" id="searchHitVal">0,30 m³</div>
+            <div class="search-hit-sub" id="searchHitSub">d = 32 cm × L = 4 m</div>
+          </div>
+          <button class="btn-accent" onclick="addFromSearchHit()">+ Pridať do súpisu</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-controls">
+          <span class="label">Kubíkovacia tabuľka – Smrek (m³)</span>
+          <div style="display:flex;gap:6px;">
+            <button class="mini-toggle active" id="step1Btn" onclick="setTableStep(1)">Po 1 cm</button>
+            <button class="mini-toggle" id="step2Btn" onclick="setTableStep(2)">Po 2 cm</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="tableWrap">
+          <table id="kubTable"></table>
+        </div>
+        <p class="info-note">
+          Ťuknutím na ľubovoľnú bunku v tabuľke zobrazíš presný detail a môžeš kus jedným ťukom pridať do súpisu.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: SUPIS A CENA -->
+    <section id="tab-list" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <span class="label">Porast / lokalita (voliteľné)</span>
+        </div>
+        <input type="text" class="text-input" id="lotNameInput" placeholder="napr. Porast 42B – horná rampa" oninput="saveSettings()">
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="label">Súhrn súpisu</span>
+          <button class="mini-toggle" id="moistureBtn" onclick="toggleMoisture()">Surový smrek (800 kg/m³)</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box highlight">
+            <span>Celkový objem</span>
+            <strong id="statVol">0,00 m³</strong>
+          </div>
+          <div class="stat-box">
+            <span>Počet kusov</span>
+            <strong id="statCount">0 ks</strong>
+          </div>
+          <div class="stat-box">
+            <span>Priem. hmotnatosť</span>
+            <strong id="statAvg">0,00 m³</strong>
+          </div>
+          <div class="stat-box">
+            <span>Odhad hmotnosti</span>
+            <strong id="statWeight">0,00 t</strong>
+          </div>
+        </div>
+        <div class="breakdown-chips" id="lengthBreakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="label">Výpočet ceny / mzdy (€)</span>
+          <button class="mini-toggle" id="vatBtn" onclick="toggleVat()">+ DPH 23 %</button>
+        </div>
+        <div class="price-presets">
+          <button class="mini-toggle" onclick="applyPricePreset(15, 'Ťažba pilčík')">Ťažba (~15 €/m³)</button>
+          <button class="mini-toggle" onclick="applyPricePreset(22, 'Ťažba + približovanie')">Ťažba+pribl. (~22 €/m³)</button>
+          <button class="mini-toggle" onclick="applyPricePreset(135, 'Výkup guľatiny')">Guľatina (~135 €/m³)</button>
+          <button class="mini-toggle" onclick="applyPricePreset(55, 'Vláknina / palivo')">Vláknina (~55 €/m³)</button>
+        </div>
+        <div class="price-row">
+          <div class="field-group">
+            <label for="priceInput">Sadzba za 1 m³ (€ bez DPH)</label>
+            <input type="number" id="priceInput" value="135" min="0" step="0.5" inputmode="decimal" oninput="onPriceChange()">
+          </div>
+          <div style="text-align:right;">
+            <span style="font-size:0.74rem;color:var(--muted);display:block;font-weight:700;">CELKOM</span>
+            <div class="price-total" id="priceTotalText">0,00 €</div>
+            <div style="font-size:0.76rem;color:var(--muted);" id="priceVatSub">bez DPH</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="label">Zoznam nameraných kusov</span>
+        </div>
+        <div id="logsContainer"></div>
+        <div class="actions-row">
+          <button class="btn-primary" style="min-height:46px;font-size:0.92rem;" onclick="shareList()">Zdieľať / Kopírovať</button>
+          <button class="btn-secondary" onclick="exportCsv()">Export CSV</button>
+          <button class="btn-secondary btn-danger" onclick="clearList()">Vymazať všetko</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn active" id="nav-calc" onclick="switchTabByName('calc')" role="tab">Výpočet</button>
+    <button class="tab-btn" id="nav-table" onclick="switchTabByName('table')" role="tab">Tabuľka</button>
+    <button class="tab-btn" id="nav-list" onclick="switchTabByName('list')" role="tab">
+      Súpis <span class="tab-count" id="navCount">0</span>
+    </button>
   </nav>
 
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" class="hidden" onclick="undoLastAdd()">Späť</button>
+  </div>
+
   <script>
-    const lenInput = document.getElementById('lenInput');
-    const diamInput = document.getElementById('diamInput');
-    const resVal = document.getElementById('resVal');
-    const resSub = document.getElementById('resSub');
-    const totalBadge = document.getElementById('totalBadge');
+    // =========================================================================
+    // STN 48 0009 (Smrek - merané s kôrou -> objem bez kôry)
+    // Dvojnásobná hrúbka kôry pre smrek: 2k = p0 + p1 * d^p2
+    //   p0 = 0.57723, p1 = 0.006897, p2 = 1.3123
+    // STN 48 0007 (Huberov vzorec - merané bez kôry):
+    //   V = (pi / 40000) * d^2 * L
+    // =========================================================================
+    const SPRUCE_P0 = 0.57723;
+    const SPRUCE_P1 = 0.006897;
+    const SPRUCE_P2 = 1.3123;
+    const STANDARD_LENGTHS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+    const VAT_RATE = 0.23;
 
-    let logs = JSON.parse(localStorage.getItem('kubirovacka_smrek_logs') || '[]');
+    const STORAGE_LOGS = 'kubirovacka_smrek_logs_v2';
+    const STORAGE_LEGACY = 'kubirovacka_smrek_logs';
+    const STORAGE_SETTINGS = 'kubirovacka_smrek_settings_v2';
 
-    function calcVolume(lenM, diamCm) {
-      const dM = diamCm / 100;
-      return (Math.PI / 4) * dM * dM * lenM;
+    const state = {
+      norm: 'sk',        // 'sk' = STN 48 0009 (s kôrou), 'bk' = STN 48 0007 (bez kôry)
+      crossMode: false,
+      qty: 1,
+      sortiment: 'Guľatina',
+      tableStep: 1,
+      pricePerM3: 135,
+      includeVat: false,
+      dryWood: false,    // false = 800 kg/m3 (surový), true = 470 kg/m3 (vzduchosuchý)
+      dark: false,
+      lotName: '',
+      selectedHit: null, // { d, l }
+      lastAddedIds: []
+    };
+
+    let logs = [];
+    let toastTimer = null;
+
+    // --- Math & formatting ---
+    function calcDoubleBarkCm(diamCm) {
+      if (diamCm <= 0) return 0;
+      return SPRUCE_P0 + SPRUCE_P1 * Math.pow(diamCm, SPRUCE_P2);
     }
 
-    function updatePreview() {
-      const l = parseFloat(lenInput.value) || 0;
-      const d = parseFloat(diamInput.value) || 0;
-      const v = calcVolume(l, d);
-      resVal.textContent = v.toFixed(2) + ' m³';
-      resSub.textContent = `Huberov vzorec • ${l} m × ${d} cm`;
+    function calcExactVolume(lenM, diamCm, norm = state.norm) {
+      if (lenM <= 0 || diamCm <= 0) return 0;
+      const dEff = norm === 'sk' ? Math.max(0, diamCm - calcDoubleBarkCm(diamCm)) : diamCm;
+      return (Math.PI / 40000) * dEff * dEff * lenM;
+    }
+
+    function round2(num) {
+      return Math.round((num + Number.EPSILON) * 100) / 100;
+    }
+
+    function calcTabVolume(lenM, diamCm, norm = state.norm) {
+      return round2(calcExactVolume(lenM, diamCm, norm));
+    }
+
+    function fmt(num, dec = 2) {
+      return num.toFixed(dec).replace('.', ',');
+    }
+
+    function fmtNum(num) {
+      return Number.isInteger(num) ? String(num) : String(num).replace('.', ',');
+    }
+
+    // --- Persistence ---
+    function loadState() {
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS) || 'null');
+        if (savedSettings) {
+          Object.assign(state, {
+            norm: savedSettings.norm === 'bk' ? 'bk' : 'sk',
+            pricePerM3: typeof savedSettings.pricePerM3 === 'number' ? savedSettings.pricePerM3 : 135,
+            includeVat: !!savedSettings.includeVat,
+            dryWood: !!savedSettings.dryWood,
+            dark: !!savedSettings.dark,
+            lotName: savedSettings.lotName || '',
+            tableStep: savedSettings.tableStep === 2 ? 2 : 1
+          });
+        }
+      } catch (_) {}
+
+      try {
+        const rawV2 = localStorage.getItem(STORAGE_LOGS);
+        if (rawV2) {
+          logs = JSON.parse(rawV2) || [];
+        } else {
+          // Migrate v1 logs if present
+          const legacy = JSON.parse(localStorage.getItem(STORAGE_LEGACY) || '[]');
+          if (Array.isArray(legacy) && legacy.length) {
+            logs = legacy.map(item => ({
+              id: item.id || Date.now() + Math.random(),
+              l: Number(item.l) || 0,
+              d: Number(item.d) || 0,
+              qty: 1,
+              norm: 'bk', // v1 used raw Huber
+              tag: 'Guľatina',
+              vUnit: round2(Number(item.v) || 0)
+            }));
+          }
+        }
+      } catch (_) {
+        logs = [];
+      }
+    }
+
+    function saveSettings() {
+      state.lotName = document.getElementById('lotNameInput').value.trim();
+      localStorage.setItem(STORAGE_SETTINGS, JSON.stringify({
+        norm: state.norm,
+        pricePerM3: state.pricePerM3,
+        includeVat: state.includeVat,
+        dryWood: state.dryWood,
+        dark: state.dark,
+        lotName: state.lotName,
+        tableStep: state.tableStep
+      }));
+    }
+
+    function saveLogs() {
+      localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+    }
+
+    // --- Active inputs ---
+    function getActiveLength() {
+      return Math.max(0, parseFloat(document.getElementById('lenInput').value) || 0);
+    }
+
+    function getActiveDiameter() {
+      if (state.crossMode) {
+        const d1 = parseFloat(document.getElementById('d1Input').value) || 0;
+        const d2 = parseFloat(document.getElementById('d2Input').value) || 0;
+        if (d1 <= 0 || d2 <= 0) return 0;
+        return Math.floor((d1 + d2) / 2);
+      }
+      return Math.max(0, parseFloat(document.getElementById('diamInput').value) || 0);
+    }
+
+    // --- UI updates ---
+    function applyTheme() {
+      document.body.classList.toggle('dark', state.dark);
+      document.getElementById('themeBtn').textContent = state.dark ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      applyTheme();
+      saveSettings();
+    }
+
+    function setNorm(norm) {
+      state.norm = norm;
+      document.getElementById('normSkBtn').classList.toggle('active', norm === 'sk');
+      document.getElementById('normBkBtn').classList.toggle('active', norm === 'bk');
+      document.getElementById('headerNormSub').textContent = norm === 'sk'
+        ? 'STN 48 0009 · s kôrou → objem bez kôry'
+        : 'STN 48 0007 · merané bez kôry (Huber)';
+      document.getElementById('diamLabel').textContent = norm === 'sk'
+        ? 'Stredový priemer d s kôrou (cm)'
+        : 'Stredový priemer d bez kôry (cm)';
+      document.getElementById('tableNormLabel').textContent = norm === 'sk'
+        ? 'STN 48 0009 (s kôrou → bez kôry)'
+        : 'STN 48 0007 (bez kôry)';
+
+      saveSettings();
+      updatePreview();
+      buildTable();
+      updateTableSearch(false);
+    }
+
+    function toggleCrossMode() {
+      state.crossMode = !state.crossMode;
+      document.getElementById('crossToggleBtn').classList.toggle('active', state.crossMode);
+      document.getElementById('singleDiamWrap').classList.toggle('hidden', state.crossMode);
+      document.getElementById('crossDiamWrap').classList.toggle('hidden', !state.crossMode);
+      if (state.crossMode) {
+        const cur = parseInt(document.getElementById('diamInput').value, 10) || 30;
+        document.getElementById('d1Input').value = cur;
+        document.getElementById('d2Input').value = cur;
+      } else {
+        const avg = getActiveDiameter();
+        if (avg > 0) document.getElementById('diamInput').value = avg;
+      }
+      updatePreview();
     }
 
     function stepLen(delta) {
-      const val = Math.max(1, (parseFloat(lenInput.value) || 0) + delta);
-      lenInput.value = val;
-      updateChips(val);
+      const inp = document.getElementById('lenInput');
+      const cur = parseFloat(inp.value) || 0;
+      const next = Math.max(0.5, Math.min(30, Math.round((cur + delta) * 10) / 10));
+      inp.value = next;
+      syncChips('#lengthChips', 'data-len', next);
       updatePreview();
     }
 
     function stepDiam(delta) {
-      const val = Math.max(8, (parseFloat(diamInput.value) || 0) + delta);
-      diamInput.value = val;
+      const inp = document.getElementById('diamInput');
+      const cur = parseFloat(inp.value) || 0;
+      const next = Math.max(7, Math.min(120, Math.round(cur + delta)));
+      inp.value = next;
+      syncChips('#diamChips', 'data-diam', next);
       updatePreview();
     }
 
-    function updateChips(val) {
-      document.querySelectorAll('#lengthChips .chip').forEach(btn => {
-        const dl = btn.getAttribute('data-len');
-        btn.classList.toggle('active', parseFloat(dl) === val);
+    function stepQty(delta) {
+      state.qty = Math.max(1, Math.min(99, state.qty + delta));
+      document.getElementById('qtyDisplay').textContent = state.qty + ' ks';
+      updatePreview();
+    }
+
+    function syncChips(selector, attr, val) {
+      document.querySelectorAll(selector + ' .chip').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.getAttribute(attr)) === val);
       });
     }
 
-    document.querySelectorAll('#lengthChips .chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const dl = btn.getAttribute('data-len');
-        document.querySelectorAll('#lengthChips .chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (dl !== 'custom') {
-          lenInput.value = dl;
-          updatePreview();
-        } else {
-          lenInput.focus();
-        }
-      });
-    });
+    function updatePreview() {
+      const l = getActiveLength();
+      const d = getActiveDiameter();
 
-    lenInput.addEventListener('input', () => {
-      updateChips(parseFloat(lenInput.value));
-      updatePreview();
-    });
-    diamInput.addEventListener('input', updatePreview);
+      if (state.crossMode) {
+        document.getElementById('crossInfo').innerHTML =
+          `Priemer podľa STN (nadol na celé cm): <strong>${d} cm</strong>`;
+      }
 
-    function addLog() {
-      const l = parseFloat(lenInput.value) || 0;
-      const d = parseFloat(diamInput.value) || 0;
-      if (l <= 0 || d <= 0) return;
-      const v = calcVolume(l, d);
-      logs.unshift({ id: Date.now(), l, d, v });
-      saveAndRender();
+      const vExact = calcExactVolume(l, d, state.norm);
+      const vTab = round2(vExact);
+      const totalTab = round2(vTab * state.qty);
+      const density = state.dryWood ? 470 : 800;
+
+      document.getElementById('resVal').textContent = fmt(totalTab, 2) + ' m³';
+
+      if (state.qty > 1) {
+        document.getElementById('resExact').textContent =
+          `${state.qty} ks × ${fmt(vTab, 2)} m³ (presne ${fmt(vExact, 3)} m³/ks) · ${fmtNum(l)} m × ${fmtNum(d)} cm`;
+      } else {
+        document.getElementById('resExact').textContent =
+          `Presne: ${fmt(vExact, 3)} m³ · ${fmtNum(l)} m × ${fmtNum(d)} cm`;
+      }
+
+      const barkEl = document.getElementById('resBark');
+      if (state.norm === 'sk' && d > 0) {
+        const twoK = calcDoubleBarkCm(d);
+        const dBk = Math.max(0, d - twoK);
+        barkEl.textContent = `Kôra smrek: −${fmt(twoK, 1)} cm → ${fmt(dBk, 1)} cm bez kôry`;
+        barkEl.classList.remove('hidden');
+      } else {
+        barkEl.textContent = 'Bez odpočtu kôry (STN 48 0007)';
+      }
+
+      const mult = state.includeVat ? (1 + VAT_RATE) : 1;
+      const priceVal = totalTab * state.pricePerM3 * mult;
+      document.getElementById('resPriceLabel').textContent =
+        (state.qty > 1 ? `Cena (${state.qty} ks)` : 'Cena / ks') + (state.includeVat ? ' s DPH' : '');
+      document.getElementById('resPrice').textContent = fmt(priceVal, 2) + ' €';
+
+      const weightKg = Math.round(totalTab * density);
+      document.getElementById('resWeight').textContent =
+        weightKg >= 1000 ? `~${fmt(weightKg / 1000, 2)} t` : `~${weightKg} kg`;
+    }
+
+    // --- Logging ---
+    function addLogEntry(l, d, qty = 1, norm = state.norm, tag = state.sortiment) {
+      if (l <= 0 || d <= 0 || qty <= 0) return;
+      const vUnit = calcTabVolume(l, d, norm);
+      const id = Date.now() + Math.floor(Math.random() * 1000);
+      logs.unshift({ id, l, d, qty, norm, tag, vUnit });
+      state.lastAddedIds = [id];
+      saveLogs();
+      renderAllLists();
+
+      const totalV = round2(vUnit * qty);
+      const qtyTxt = qty > 1 ? `${qty}× ` : '';
+      showToast(`Pridané: ${qtyTxt}${fmtNum(l)} m × ${fmtNum(d)} cm = ${fmt(totalV, 2)} m³`, true);
+    }
+
+    function addLogFromCalc() {
+      const l = getActiveLength();
+      const d = getActiveDiameter();
+      addLogEntry(l, d, state.qty, state.norm, state.sortiment);
+      if (state.qty !== 1) {
+        state.qty = 1;
+        document.getElementById('qtyDisplay').textContent = '1 ks';
+        updatePreview();
+      }
+    }
+
+    function undoLastAdd() {
+      if (!state.lastAddedIds.length) return;
+      const removeSet = new Set(state.lastAddedIds);
+      logs = logs.filter(x => !removeSet.has(x.id));
+      state.lastAddedIds = [];
+      saveLogs();
+      renderAllLists();
+      hideToast();
+    }
+
+    function incrementLog(id) {
+      const item = logs.find(x => x.id === id);
+      if (!item) return;
+      item.qty = (item.qty || 1) + 1;
+      saveLogs();
+      renderAllLists();
     }
 
     function removeLog(id) {
-      logs = logs.filter(item => item.id !== id);
-      saveAndRender();
+      logs = logs.filter(x => x.id !== id);
+      saveLogs();
+      renderAllLists();
     }
 
     function clearList() {
       if (!logs.length) return;
-      if (confirm('Vymazať celý súpis?')) {
+      if (confirm('Naozaj vymazať celý súpis?')) {
         logs = [];
-        saveAndRender();
+        saveLogs();
+        renderAllLists();
+        showToast('Súpis bol vymazaný.', false);
       }
     }
 
-    function saveAndRender() {
-      localStorage.setItem('kubirovacka_smrek_logs', JSON.stringify(logs));
-      renderList();
+    function getTotals() {
+      let totalCount = 0;
+      let totalVol = 0;
+      const byLen = new Map();
+
+      for (const item of logs) {
+        const q = item.qty || 1;
+        const v = round2(item.vUnit * q);
+        totalCount += q;
+        totalVol = round2(totalVol + v);
+
+        const key = fmtNum(item.l);
+        const prev = byLen.get(key) || { count: 0, vol: 0, l: item.l };
+        prev.count += q;
+        prev.vol = round2(prev.vol + v);
+        byLen.set(key, prev);
+      }
+
+      return { totalCount, totalVol, byLen };
     }
 
-    function renderList() {
-      const container = document.getElementById('logsContainer');
-      const totalV = logs.reduce((s, x) => s + x.v, 0);
-      const price = parseFloat(document.getElementById('priceInput').value) || 0;
-      totalBadge.textContent = totalV.toFixed(2) + ' m³';
-      document.getElementById('summaryText').textContent = `Spolu: ${logs.length} ks | ${totalV.toFixed(2)} m³`;
-      document.getElementById('priceText').textContent = (totalV * price).toFixed(2) + ' €';
+    function renderAllLists() {
+      const { totalCount, totalVol, byLen } = getTotals();
+      const avgVol = totalCount > 0 ? totalVol / totalCount : 0;
+      const density = state.dryWood ? 470 : 800;
+      const weightT = (totalVol * density) / 1000;
 
+      // Header & Nav
+      document.getElementById('totalBadge').textContent = `${totalCount} ks · ${fmt(totalVol, 2)} m³`;
+      document.getElementById('navCount').textContent = totalCount;
+
+      // Stats
+      document.getElementById('statVol').textContent = fmt(totalVol, 2) + ' m³';
+      document.getElementById('statCount').textContent = totalCount + ' ks';
+      document.getElementById('statAvg').textContent = fmt(avgVol, 2) + ' m³';
+      document.getElementById('statWeight').textContent = fmt(weightT, 2) + ' t';
+
+      // Price
+      const basePrice = totalVol * state.pricePerM3;
+      const vatAmount = basePrice * VAT_RATE;
+      const finalPrice = state.includeVat ? basePrice + vatAmount : basePrice;
+      document.getElementById('priceTotalText').textContent = fmt(finalPrice, 2) + ' €';
+      document.getElementById('priceVatSub').textContent = state.includeVat
+        ? `s DPH 23 % (bez DPH: ${fmt(basePrice, 2)} €, DPH: ${fmt(vatAmount, 2)} €)`
+        : 'bez DPH';
+
+      // Length breakdown
+      const bd = document.getElementById('lengthBreakdown');
+      const sortedLens = Array.from(byLen.values()).sort((a, b) => a.l - b.l);
+      bd.innerHTML = sortedLens.map(x =>
+        `<span class="breakdown-chip">${fmtNum(x.l)} m: ${x.count} ks (${fmt(x.vol, 2)} m³)</span>`
+      ).join('');
+
+      // Recent logs (calc tab)
+      const recentEl = document.getElementById('recentLogs');
       if (!logs.length) {
-        container.innerHTML = '<p style="color:#6b7280;text-align:center;margin:16px 0;">Zatiaľ žiadne záznamy.</p>';
-        return;
+        recentEl.innerHTML = '<p class="recent-empty">Zatiaľ žiadne kusy. Zadaj dĺžku a priemer a stlač <strong>+ Pridať</strong>.</p>';
+      } else {
+        recentEl.innerHTML = logs.slice(0, 4).map(item => renderLogRow(item, true)).join('');
       }
 
-      container.innerHTML = logs.map((x, idx) => `
+      // Full logs (list tab)
+      const fullEl = document.getElementById('logsContainer');
+      if (!logs.length) {
+        fullEl.innerHTML = '<p class="recent-empty">Súpis je prázdny.</p>';
+      } else {
+        fullEl.innerHTML = logs.map((item, idx) => renderLogRow(item, false, logs.length - idx)).join('');
+      }
+    }
+
+    function renderLogRow(item, compact, num) {
+      const q = item.qty || 1;
+      const vSum = round2(item.vUnit * q);
+      const mult = state.includeVat ? (1 + VAT_RATE) : 1;
+      const pSum = vSum * state.pricePerM3 * mult;
+      const normBadge = item.norm === 'sk' ? 'SK' : 'BK';
+      const tagTxt = item.tag ? ` · ${item.tag}` : '';
+      const qtyTxt = q > 1 ? ` × ${q} ks` : '';
+      const prefix = compact ? '' : `#${num} · `;
+
+      return `
         <div class="list-item">
-          <div>
-            <strong>#${logs.length - idx}</strong> &nbsp; ${x.l} m × ${x.d} cm
+          <div class="item-main">
+            <div class="item-title">
+              ${prefix}${fmtNum(item.l)} m × ${fmtNum(item.d)} cm${qtyTxt}
+              <span class="badge">${normBadge}</span>
+            </div>
+            <div class="item-sub">${fmt(item.vUnit, 2)} m³/ks${tagTxt}</div>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <strong>${x.v.toFixed(2)} m³</strong>
-            <button class="btn-secondary btn-danger" style="padding:4px 8px;" onclick="removeLog(${x.id})">×</button>
+          <div class="item-right">
+            <div class="item-vol">
+              <strong>${fmt(vSum, 2)} m³</strong>
+              <small>${fmt(pSum, 2)} €</small>
+            </div>
+            <button class="small-btn" onclick="incrementLog(${item.id})" title="Pridať ďalší rovnaký kus">+1</button>
+            <button class="small-btn del" onclick="removeLog(${item.id})" title="Odstrániť">×</button>
           </div>
         </div>
-      `).join('');
+      `;
     }
 
+    // --- Price & Moisture ---
+    function onPriceChange() {
+      state.pricePerM3 = Math.max(0, parseFloat(document.getElementById('priceInput').value) || 0);
+      saveSettings();
+      updatePreview();
+      renderAllLists();
+      updateTableSearch(false);
+    }
+
+    function applyPricePreset(val, label) {
+      state.pricePerM3 = val;
+      document.getElementById('priceInput').value = val;
+      saveSettings();
+      updatePreview();
+      renderAllLists();
+      updateTableSearch(false);
+      showToast(`Sadzba nastavená: ${label} (${val} €/m³)`, false);
+    }
+
+    function toggleVat() {
+      state.includeVat = !state.includeVat;
+      document.getElementById('vatBtn').classList.toggle('active', state.includeVat);
+      saveSettings();
+      updatePreview();
+      renderAllLists();
+      updateTableSearch(false);
+    }
+
+    function toggleMoisture() {
+      state.dryWood = !state.dryWood;
+      document.getElementById('moistureBtn').textContent = state.dryWood
+        ? 'Vzduchosuchý (470 kg/m³)'
+        : 'Surový smrek (800 kg/m³)';
+      document.getElementById('moistureBtn').classList.toggle('active', state.dryWood);
+      saveSettings();
+      updatePreview();
+      renderAllLists();
+    }
+
+    // --- Export / Share ---
     function shareList() {
-      const totalV = logs.reduce((s, x) => s + x.v, 0);
-      const price = parseFloat(document.getElementById('priceInput').value) || 0;
-      const lines = ['Kubírovačka – Smrek', `Spolu: ${logs.length} ks | ${totalV.toFixed(2)} m³ | ${(totalV * price).toFixed(2)} €`, '---'];
-      logs.forEach((x, i) => lines.push(`${i + 1}. ${x.l} m × ${x.d} cm = ${x.v.toFixed(2)} m³`));
+      if (!logs.length) {
+        showToast('Súpis je prázdny.', false);
+        return;
+      }
+      const { totalCount, totalVol } = getTotals();
+      const avgVol = totalCount > 0 ? totalVol / totalCount : 0;
+      const basePrice = totalVol * state.pricePerM3;
+      const finalPrice = state.includeVat ? basePrice * (1 + VAT_RATE) : basePrice;
+
+      const lines = [
+        'Kubírovačka – Smrek' + (state.lotName ? ` (${state.lotName})` : ''),
+        `Dátum: ${new Date().toLocaleDateString('sk-SK')}`,
+        `Spolu: ${totalCount} ks | ${fmt(totalVol, 2)} m³ | Priem. hmotnatosť: ${fmt(avgVol, 2)} m³/ks`,
+        `Cena (${fmt(state.pricePerM3, 2)} €/m³${state.includeVat ? ' + 23% DPH' : ' bez DPH'}): ${fmt(finalPrice, 2)} €`,
+        '---'
+      ];
+      logs.forEach((x, i) => {
+        const q = x.qty || 1;
+        const vSum = round2(x.vUnit * q);
+        const normLabel = x.norm === 'sk' ? 'STN 48 0009' : 'STN 48 0007';
+        const tag = x.tag ? ` [${x.tag}]` : '';
+        lines.push(`${i + 1}. ${fmtNum(x.l)} m × ${fmtNum(x.d)} cm (${q} ks) = ${fmt(vSum, 2)} m³ (${normLabel})${tag}`);
+      });
+
       const text = lines.join('\n');
       if (navigator.share) {
-        navigator.share({ title: 'Kubírovačka – Smrek', text });
+        navigator.share({ title: 'Kubírovačka – Smrek', text }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast('Súpis bol skopírovaný do schránky.', false));
       } else {
-        navigator.clipboard.writeText(text).then(() => alert('Súpis bol skopírovaný.'));
+        prompt('Skopíruj súpis:', text);
       }
+    }
+
+    function exportCsv() {
+      if (!logs.length) {
+        showToast('Súpis je prázdny.', false);
+        return;
+      }
+      const rows = [
+        ['Poradie', 'Porast', 'Dlzka_m', 'Priemer_cm', 'Kusy', 'Norma', 'Sortiment', 'Objem_ks_m3', 'Objem_spolu_m3', 'Cena_EUR']
+      ];
+      const mult = state.includeVat ? (1 + VAT_RATE) : 1;
+      logs.forEach((x, i) => {
+        const q = x.qty || 1;
+        const vSum = round2(x.vUnit * q);
+        const price = round2(vSum * state.pricePerM3 * mult);
+        rows.push([
+          i + 1,
+          `"${(state.lotName || '').replace(/"/g, '""')}"`,
+          fmtNum(x.l),
+          fmtNum(x.d),
+          q,
+          x.norm === 'sk' ? 'STN 48 0009 (s korou)' : 'STN 48 0007 (bez kory)',
+          `"${x.tag || ''}"`,
+          fmt(x.vUnit, 2),
+          fmt(vSum, 2),
+          fmt(price, 2)
+        ]);
+      });
+
+      const csv = '\uFEFF' + rows.map(r => r.join(';')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `kubirovacka-smrek-${dateStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV súbor bol stiahnutý.', false);
+    }
+
+    // --- Table & Search ---
+    function setTableStep(step) {
+      state.tableStep = step;
+      document.getElementById('step1Btn').classList.toggle('active', step === 1);
+      document.getElementById('step2Btn').classList.toggle('active', step === 2);
+      saveSettings();
+      buildTable();
+      updateTableSearch(false);
     }
 
     function buildTable() {
       const table = document.getElementById('kubTable');
-      const lens = [3, 4, 5, 6, 8, 10, 12];
-      let html = '<thead><tr><th>cm \\ m</th>' + lens.map(l => `<th>${l}</th>`).join('') + '</tr></thead><tbody>';
-      for (let d = 14; d <= 58; d += 2) {
-        html += `<tr><td><strong>${d}</strong></td>` + lens.map(l => `<td>${calcVolume(l, d).toFixed(2)}</td>`).join('') + '</tr>';
+      const searchDVal = parseFloat(document.getElementById('searchD').value);
+      const searchLVal = parseFloat(document.getElementById('searchL').value);
+
+      const lens = [...STANDARD_LENGTHS];
+      if (!isNaN(searchLVal) && searchLVal >= 0.5 && searchLVal <= 30 && !lens.includes(searchLVal)) {
+        lens.push(searchLVal);
+        lens.sort((a, b) => a - b);
       }
+
+      const diams = [];
+      for (let d = 10; d <= 70; d += state.tableStep) {
+        diams.push(d);
+      }
+      if (!isNaN(searchDVal) && searchDVal >= 7 && searchDVal <= 120 && !diams.includes(searchDVal)) {
+        diams.push(searchDVal);
+        diams.sort((a, b) => a - b);
+      }
+
+      let html = '<thead><tr><th>d \\ L</th>' +
+        lens.map(l => {
+          const isCol = !isNaN(searchLVal) && l === searchLVal;
+          return `<th data-l="${l}" class="${isCol ? 'col-match' : ''}">${fmtNum(l)} m</th>`;
+        }).join('') +
+        '</tr></thead><tbody>';
+
+      for (const d of diams) {
+        const isRow = !isNaN(searchDVal) && d === searchDVal;
+        html += `<tr data-d="${d}" class="${isRow ? 'row-match' : ''}"><td>${fmtNum(d)} cm</td>`;
+        for (const l of lens) {
+          const isCol = !isNaN(searchLVal) && l === searchLVal;
+          const isExact = isRow && isCol;
+          const v = calcTabVolume(l, d, state.norm);
+          const cls = ['cell-val', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
+          html += `<td class="${cls}" data-d="${d}" data-l="${l}" onclick="selectTableCell(${d}, ${l})">${fmt(v, 2)}</td>`;
+        }
+        html += '</tr>';
+      }
+
       html += '</tbody>';
       table.innerHTML = html;
     }
 
-    function switchTab(name, btn) {
-      ['calc', 'list', 'table'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
-      });
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    function selectTableCell(d, l) {
+      document.getElementById('searchD').value = d;
+      document.getElementById('searchL').value = l;
+      updateTableSearch(false);
     }
 
-    updatePreview();
-    renderList();
-    buildTable();
+    function updateTableSearch(shouldScroll = true) {
+      const dRaw = document.getElementById('searchD').value.trim();
+      const lRaw = document.getElementById('searchL').value.trim();
+      const d = parseFloat(dRaw);
+      const l = parseFloat(lRaw);
+
+      buildTable();
+
+      const hitBox = document.getElementById('searchHitBox');
+      if (!isNaN(d) && d > 0 && !isNaN(l) && l > 0) {
+        state.selectedHit = { d, l };
+        const vExact = calcExactVolume(l, d, state.norm);
+        const vTab = round2(vExact);
+        const mult = state.includeVat ? (1 + VAT_RATE) : 1;
+        const price = vTab * state.pricePerM3 * mult;
+        const barkTxt = state.norm === 'sk'
+          ? ` · kôra −${fmt(calcDoubleBarkCm(d), 1)} cm`
+          : ' · bez kôry';
+
+        document.getElementById('searchHitVal').textContent = `${fmt(vTab, 2)} m³`;
+        document.getElementById('searchHitSub').textContent =
+          `d = ${fmtNum(d)} cm × L = ${fmtNum(l)} m · presne ${fmt(vExact, 3)} m³${barkTxt} · ${fmt(price, 2)} €`;
+        hitBox.classList.remove('hidden');
+
+        if (shouldScroll) {
+          const exactCell = document.querySelector('#kubTable td.cell-exact');
+          if (exactCell) {
+            exactCell.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+          }
+        }
+      } else {
+        state.selectedHit = null;
+        hitBox.classList.add('hidden');
+        if (shouldScroll && !isNaN(d) && d > 0) {
+          const row = document.querySelector(`#kubTable tr[data-d="${d}"]`);
+          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function addFromSearchHit() {
+      if (!state.selectedHit) return;
+      addLogEntry(state.selectedHit.l, state.selectedHit.d, 1, state.norm, state.sortiment);
+    }
+
+    function clearTableSearch() {
+      document.getElementById('searchD').value = '';
+      document.getElementById('searchL').value = '';
+      state.selectedHit = null;
+      document.getElementById('searchHitBox').classList.add('hidden');
+      buildTable();
+    }
+
+    // --- Navigation ---
+    function switchTabByName(name) {
+      ['calc', 'table', 'list'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('nav-' + t).classList.toggle('active', t === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // --- Toast ---
+    function showToast(msg, withUndo) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastUndoBtn').classList.toggle('hidden', !withUndo);
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.remove('show');
+    }
+
+    // --- Event wiring ---
+    document.querySelectorAll('#lengthChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseFloat(btn.getAttribute('data-len'));
+        document.getElementById('lenInput').value = val;
+        syncChips('#lengthChips', 'data-len', val);
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('#diamChips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = parseFloat(btn.getAttribute('data-diam'));
+        document.getElementById('diamInput').value = val;
+        syncChips('#diamChips', 'data-diam', val);
+        updatePreview();
+      });
+    });
+
+    document.querySelectorAll('#sortimentRow .tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sortiment = btn.getAttribute('data-tag');
+        document.querySelectorAll('#sortimentRow .tag-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('lenInput').addEventListener('input', () => {
+      syncChips('#lengthChips', 'data-len', parseFloat(document.getElementById('lenInput').value));
+      updatePreview();
+    });
+
+    document.getElementById('diamInput').addEventListener('input', () => {
+      syncChips('#diamChips', 'data-diam', parseFloat(document.getElementById('diamInput').value));
+      updatePreview();
+    });
+
+    document.getElementById('d1Input').addEventListener('input', updatePreview);
+    document.getElementById('d2Input').addEventListener('input', updatePreview);
+    document.getElementById('searchD').addEventListener('input', () => updateTableSearch(true));
+    document.getElementById('searchL').addEventListener('input', () => updateTableSearch(true));
+
+    // --- Init ---
+    loadState();
+    applyTheme();
+    document.getElementById('priceInput').value = state.pricePerM3;
+    document.getElementById('lotNameInput').value = state.lotName;
+    document.getElementById('vatBtn').classList.toggle('active', state.includeVat);
+    document.getElementById('moistureBtn').classList.toggle('active', state.dryWood);
+    document.getElementById('moistureBtn').textContent = state.dryWood
+      ? 'Vzduchosuchý (470 kg/m³)'
+      : 'Surový smrek (800 kg/m³)';
+    document.getElementById('step1Btn').classList.toggle('active', state.tableStep === 1);
+    document.getElementById('step2Btn').classList.toggle('active', state.tableStep === 2);
+
+    setNorm(state.norm);
+    renderAllLists();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
