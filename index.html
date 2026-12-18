@@ -63,11 +63,16 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
       line-height: 1.35;
       font-variant-numeric: tabular-nums;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -76,6 +81,12 @@
 
     button, input, select {
       font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    input[type="number"], input[type="text"] {
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     /* HEADER */
@@ -85,63 +96,78 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      padding-top: env(safe-area-inset-top);
       box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     }
 
     .header-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1;
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: rgba(255,255,255,0.12);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      font-size: 0.95rem;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.1px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: #a7cbb8;
       display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .total-pill {
       background: rgba(255,255,255,0.16);
       border: 1px solid rgba(255,255,255,0.22);
       color: #fff;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -152,16 +178,23 @@
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid rgba(255,255,255,0.22);
       background: rgba(255,255,255,0.1);
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 400px) {
+      .brand-icon { display: none; }
+      .brand h1 { font-size: 0.95rem; }
+      .total-pill { font-size: 0.76rem; padding: 6px 8px; }
     }
 
     /* NORM SWITCHER BAR */
@@ -226,13 +259,19 @@
       }
     }
 
+    .calc-grid > * {
+      min-width: 0;
+    }
+
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border-soft);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .calc-grid .card:last-child {
@@ -307,23 +346,24 @@
 
     /* STEPPERS & INPUTS */
     .stepper-row {
-      display: flex;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+      gap: 5px;
       align-items: stretch;
     }
 
     .step-btn {
-      min-width: 48px;
-      height: 52px;
-      padding: 0 8px;
-      border-radius: 12px;
+      min-width: 44px;
+      height: 48px;
+      padding: 0 6px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
       background: var(--card-alt);
-      font-size: 1.05rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
-      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .step-btn:active {
@@ -332,17 +372,28 @@
     }
 
     .num-input {
-      flex: 1;
+      width: 100%;
       min-width: 0;
-      height: 52px;
-      font-size: 1.45rem;
+      height: 48px;
+      font-size: 1.3rem;
       font-weight: 800;
-      padding: 8px 10px;
-      border-radius: 12px;
+      padding: 6px 4px;
+      border-radius: 11px;
       border: 2px solid var(--border);
       background: var(--card);
       color: var(--text);
       text-align: center;
+    }
+
+    @media (max-width: 390px) {
+      .step-btn {
+        min-width: 38px;
+        padding: 0 4px;
+        font-size: 0.85rem;
+      }
+      .num-input {
+        font-size: 1.15rem;
+      }
     }
 
     .num-input:focus {
@@ -470,7 +521,7 @@
 
     .add-row {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 8px;
       margin-top: 12px;
       align-items: stretch;
@@ -486,32 +537,32 @@
     }
 
     .qty-box button {
-      width: 42px;
-      height: 54px;
+      width: 38px;
+      height: 52px;
       border: none;
       background: transparent;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--text);
       cursor: pointer;
     }
 
     .qty-box span {
-      min-width: 44px;
+      min-width: 38px;
       text-align: center;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.94rem;
     }
 
     .btn-primary {
       width: 100%;
-      min-height: 54px;
-      padding: 14px 16px;
+      min-height: 52px;
+      padding: 12px 12px;
       border-radius: 14px;
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(22, 51, 38, 0.25);
@@ -633,18 +684,23 @@
     }
 
     .table-wrap {
+      width: 100%;
+      max-width: 100%;
       overflow: auto;
-      max-height: 60vh;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      max-height: 62vh;
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--card);
     }
 
     table {
-      width: 100%;
+      width: max-content;
+      min-width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     th, td {
@@ -771,8 +827,8 @@
 
     .price-row {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
       align-items: center;
     }
 
@@ -914,13 +970,13 @@
 
     .text-input {
       width: 100%;
-      height: 44px;
+      height: 46px;
       padding: 8px 12px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
     }
 
@@ -1044,7 +1100,7 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">🌲</div>
-        <div>
+        <div class="brand-text">
           <h1>Kubírovačka – Smrek</h1>
           <span class="brand-sub" id="headerNormSub">STN 48 0009 · s kôrou → objem bez kôry</span>
         </div>
@@ -1221,7 +1277,8 @@
       <div class="card">
         <div class="table-controls">
           <span class="label">Kubíkovacia tabuľka – Smrek (m³)</span>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="mini-toggle" id="flipTableBtn" onclick="toggleTableOrientation()" title="Vymeniť riadky a stĺpce">L \ d ⇄</button>
             <button class="mini-toggle active" id="step1Btn" onclick="setTableStep(1)">Po 1 cm</button>
             <button class="mini-toggle" id="step2Btn" onclick="setTableStep(2)">Po 2 cm</button>
           </div>
@@ -1345,6 +1402,7 @@
       qty: 1,
       sortiment: 'Guľatina',
       tableStep: 1,
+      tableRowsAreLen: true, // true = riadky L (m), stĺpce d (cm); false = riadky d (cm), stĺpce L (m)
       pricePerM3: 135,
       includeVat: false,
       dryWood: false,    // false = 800 kg/m3 (surový), true = 470 kg/m3 (vzduchosuchý)
@@ -1397,7 +1455,8 @@
             dryWood: !!savedSettings.dryWood,
             dark: !!savedSettings.dark,
             lotName: savedSettings.lotName || '',
-            tableStep: savedSettings.tableStep === 2 ? 2 : 1
+            tableStep: savedSettings.tableStep === 2 ? 2 : 1,
+            tableRowsAreLen: typeof savedSettings.tableRowsAreLen === 'boolean' ? savedSettings.tableRowsAreLen : true
           });
         }
       } catch (_) {}
@@ -1435,7 +1494,8 @@
         dryWood: state.dryWood,
         dark: state.dark,
         lotName: state.lotName,
-        tableStep: state.tableStep
+        tableStep: state.tableStep,
+        tableRowsAreLen: state.tableRowsAreLen
       }));
     }
 
@@ -1857,6 +1917,19 @@
     }
 
     // --- Table & Search ---
+    function toggleTableOrientation() {
+      state.tableRowsAreLen = !state.tableRowsAreLen;
+      updateFlipBtnLabel();
+      saveSettings();
+      buildTable();
+      updateTableSearch(false);
+    }
+
+    function updateFlipBtnLabel() {
+      const btn = document.getElementById('flipTableBtn');
+      btn.textContent = state.tableRowsAreLen ? 'Riadky: L ⇄' : 'Riadky: d ⇄';
+    }
+
     function setTableStep(step) {
       state.tableStep = step;
       document.getElementById('step1Btn').classList.toggle('active', step === 1);
@@ -1886,24 +1959,49 @@
         diams.sort((a, b) => a - b);
       }
 
-      let html = '<thead><tr><th>d \\ L</th>' +
-        lens.map(l => {
-          const isCol = !isNaN(searchLVal) && l === searchLVal;
-          return `<th data-l="${l}" class="${isCol ? 'col-match' : ''}">${fmtNum(l)} m</th>`;
-        }).join('') +
-        '</tr></thead><tbody>';
+      let html = '';
+      if (state.tableRowsAreLen) {
+        // Riadky = Dĺžka L (m), Stĺpce = Priemer d (cm)
+        html = '<thead><tr><th>L \\ d</th>' +
+          diams.map(d => {
+            const isCol = !isNaN(searchDVal) && d === searchDVal;
+            return `<th data-d="${d}" class="${isCol ? 'col-match' : ''}">${fmtNum(d)} cm</th>`;
+          }).join('') +
+          '</tr></thead><tbody>';
 
-      for (const d of diams) {
-        const isRow = !isNaN(searchDVal) && d === searchDVal;
-        html += `<tr data-d="${d}" class="${isRow ? 'row-match' : ''}"><td>${fmtNum(d)} cm</td>`;
         for (const l of lens) {
-          const isCol = !isNaN(searchLVal) && l === searchLVal;
-          const isExact = isRow && isCol;
-          const v = calcTabVolume(l, d, state.norm);
-          const cls = ['cell-val', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
-          html += `<td class="${cls}" data-d="${d}" data-l="${l}" onclick="selectTableCell(${d}, ${l})">${fmt(v, 2)}</td>`;
+          const isRow = !isNaN(searchLVal) && l === searchLVal;
+          html += `<tr data-l="${l}" class="${isRow ? 'row-match' : ''}"><td>${fmtNum(l)} m</td>`;
+          for (const d of diams) {
+            const isCol = !isNaN(searchDVal) && d === searchDVal;
+            const isExact = isRow && isCol;
+            const v = calcTabVolume(l, d, state.norm);
+            const cls = ['cell-val', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
+            html += `<td class="${cls}" data-d="${d}" data-l="${l}" onclick="selectTableCell(${d}, ${l})">${fmt(v, 2)}</td>`;
+          }
+          html += '</tr>';
         }
-        html += '</tr>';
+      } else {
+        // Riadky = Priemer d (cm), Stĺpce = Dĺžka L (m)
+        html = '<thead><tr><th>d \\ L</th>' +
+          lens.map(l => {
+            const isCol = !isNaN(searchLVal) && l === searchLVal;
+            return `<th data-l="${l}" class="${isCol ? 'col-match' : ''}">${fmtNum(l)} m</th>`;
+          }).join('') +
+          '</tr></thead><tbody>';
+
+        for (const d of diams) {
+          const isRow = !isNaN(searchDVal) && d === searchDVal;
+          html += `<tr data-d="${d}" class="${isRow ? 'row-match' : ''}"><td>${fmtNum(d)} cm</td>`;
+          for (const l of lens) {
+            const isCol = !isNaN(searchLVal) && l === searchLVal;
+            const isExact = isRow && isCol;
+            const v = calcTabVolume(l, d, state.norm);
+            const cls = ['cell-val', isCol ? 'col-match' : '', isExact ? 'cell-exact' : ''].filter(Boolean).join(' ');
+            html += `<td class="${cls}" data-d="${d}" data-l="${l}" onclick="selectTableCell(${d}, ${l})">${fmt(v, 2)}</td>`;
+          }
+          html += '</tr>';
+        }
       }
 
       html += '</tbody>';
@@ -1949,9 +2047,18 @@
       } else {
         state.selectedHit = null;
         hitBox.classList.add('hidden');
-        if (shouldScroll && !isNaN(d) && d > 0) {
-          const row = document.querySelector(`#kubTable tr[data-d="${d}"]`);
-          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (shouldScroll) {
+          if (!isNaN(d) && d > 0) {
+            const target = state.tableRowsAreLen
+              ? document.querySelector(`#kubTable th[data-d="${d}"]`)
+              : document.querySelector(`#kubTable tr[data-d="${d}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+          } else if (!isNaN(l) && l > 0) {
+            const target = state.tableRowsAreLen
+              ? document.querySelector(`#kubTable tr[data-l="${l}"]`)
+              : document.querySelector(`#kubTable th[data-l="${l}"]`);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+          }
         }
       }
     }
@@ -2046,6 +2153,7 @@
       : 'Surový smrek (800 kg/m³)';
     document.getElementById('step1Btn').classList.toggle('active', state.tableStep === 1);
     document.getElementById('step2Btn').classList.toggle('active', state.tableStep === 2);
+    updateFlipBtnLabel();
 
     setNorm(state.norm);
     renderAllLists();
