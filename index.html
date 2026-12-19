@@ -16,6 +16,8 @@
       --bg: #f1f5f2;
       --card: #ffffff;
       --card-alt: #f7faf8;
+      --guide-bg: #edf3ef;
+      --guide-sticky-bg: #dfeae3;
       --primary: #163326;
       --primary-hover: #1f4735;
       --primary-soft: #e6f2ec;
@@ -38,6 +40,8 @@
       --bg: #0c1411;
       --card: #15211c;
       --card-alt: #1b2b24;
+      --guide-bg: #1a2a23;
+      --guide-sticky-bg: #21362d;
       --primary: #2d6a4f;
       --primary-hover: #388161;
       --primary-soft: #173327;
@@ -688,7 +692,8 @@
       max-width: 100%;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
+      overscroll-behavior: contain;
+      touch-action: pan-x pan-y;
       max-height: 62vh;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -711,24 +716,29 @@
       white-space: nowrap;
     }
 
+    tbody td {
+      background: var(--card);
+    }
+
     thead th {
       background: #163326;
       color: #fff;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 15;
       font-weight: 800;
     }
 
     thead th:first-child {
       left: 0;
-      z-index: 20;
+      z-index: 25;
+      background: #163326;
     }
 
     tbody td:first-child {
       position: sticky;
       left: 0;
-      z-index: 5;
+      z-index: 6;
       background: var(--card-alt);
       font-weight: 800;
       color: var(--primary);
@@ -747,34 +757,31 @@
       background: var(--primary-soft);
     }
 
+    /* Solid opaque backgrounds so scrolling cells NEVER bleed behind sticky first column */
     tbody tr.guide-row td:not(.cell-exact) {
-      background: rgba(22, 51, 38, 0.055);
+      background: var(--guide-bg);
     }
 
-    body.dark tbody tr.guide-row td:not(.cell-exact) {
-      background: rgba(110, 231, 183, 0.06);
+    tbody tr.guide-row td:first-child {
+      background: var(--guide-sticky-bg);
     }
 
     td.guide-col:not(.cell-exact) {
-      background: rgba(22, 51, 38, 0.055);
+      background: var(--guide-bg);
     }
 
-    body.dark td.guide-col:not(.cell-exact) {
-      background: rgba(110, 231, 183, 0.06);
-    }
-
-    tbody tr.row-match td {
+    tbody tr.row-match td:not(.cell-exact) {
       background: var(--primary-soft) !important;
     }
 
-    th.col-match, td.col-match {
+    td.col-match:not(.cell-exact) {
       background: var(--primary-soft) !important;
       color: var(--text);
     }
 
     thead th.col-match {
-      background: var(--accent);
-      color: #fff;
+      background: var(--accent) !important;
+      color: #fff !important;
     }
 
     td.cell-exact {
@@ -782,6 +789,92 @@
       color: #fff !important;
       font-weight: 900;
       box-shadow: inset 0 0 0 2px #fff;
+    }
+
+    /* FULLSCREEN TABLE MODE (locks outer page so touch only pans table) */
+    html.fs-lock,
+    body.fs-lock {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+
+    body.fs-lock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .card.table-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      margin: 0;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      padding: calc(8px + env(safe-area-inset-top)) 0 env(safe-area-inset-bottom) 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      overscroll-behavior: none;
+    }
+
+    .card.table-fullscreen .table-controls {
+      padding: 0 10px 8px 10px;
+      margin-bottom: 0;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card.table-fullscreen .table-wrap {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+    }
+
+    .card.table-fullscreen .info-note {
+      display: none;
+    }
+
+    .fs-hit-bar {
+      display: none;
+      flex-shrink: 0;
+      padding: 8px 10px;
+      background: var(--accent-soft);
+      border-top: 2px solid var(--accent);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card.table-fullscreen .fs-hit-bar.visible {
+      display: flex;
+    }
+
+    .fs-hit-info {
+      min-width: 0;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .fs-hit-info strong {
+      font-size: 1.05rem;
+      color: var(--accent-text);
+      margin-right: 6px;
+    }
+
+    .mini-toggle.fs-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     /* LIST / SUMMARY TAB */
@@ -1078,7 +1171,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
-      z-index: 60;
+      z-index: 150;
       max-width: calc(100vw - 24px);
     }
 
@@ -1290,10 +1383,11 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="tableCard">
         <div class="table-controls">
-          <span class="label">Kubíkovacia tabuľka – Smrek (m³)</span>
+          <span class="label">Tabuľka – Smrek (m³)</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="mini-toggle" id="fsTableBtn" onclick="toggleTableFullscreen()" title="Otvoriť tabuľku na celú obrazovku">⛶ Celá obr.</button>
             <button class="mini-toggle" id="flipTableBtn" onclick="toggleTableOrientation()" title="Vymeniť riadky a stĺpce">L \ d ⇄</button>
             <button class="mini-toggle active" id="step1Btn" onclick="setTableStep(1)">Po 1 cm</button>
             <button class="mini-toggle" id="step2Btn" onclick="setTableStep(2)">Po 2 cm</button>
@@ -1301,6 +1395,10 @@
         </div>
         <div class="table-wrap" id="tableWrap">
           <table id="kubTable"></table>
+        </div>
+        <div class="fs-hit-bar" id="fsHitBar">
+          <div class="fs-hit-info" id="fsHitInfo"></div>
+          <button class="btn-accent" style="padding:8px 12px;font-size:0.84rem;white-space:nowrap;" onclick="addFromSearchHit()">+ Pridať</button>
         </div>
         <p class="info-note">
           Ťuknutím na ľubovoľnú bunku v tabuľke zobrazíš presný detail a môžeš kus jedným ťukom pridať do súpisu.
@@ -1425,6 +1523,8 @@
       dark: false,
       lotName: '',
       selectedHit: null, // { d, l }
+      tableFullscreen: false,
+      savedScrollY: 0,
       lastAddedIds: []
     };
 
@@ -1934,6 +2034,33 @@
     }
 
     // --- Table & Search ---
+    function toggleTableFullscreen(force) {
+      const next = typeof force === 'boolean' ? force : !state.tableFullscreen;
+      if (next === state.tableFullscreen) return;
+      state.tableFullscreen = next;
+
+      const card = document.getElementById('tableCard');
+      const btn = document.getElementById('fsTableBtn');
+
+      if (next) {
+        state.savedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add('fs-lock');
+        document.body.classList.add('fs-lock');
+        document.body.style.top = `-${state.savedScrollY}px`;
+        card.classList.add('table-fullscreen');
+        btn.classList.add('fs-active');
+        btn.textContent = '✕ Zavrieť';
+      } else {
+        card.classList.remove('table-fullscreen');
+        document.documentElement.classList.remove('fs-lock');
+        document.body.classList.remove('fs-lock');
+        document.body.style.top = '';
+        btn.classList.remove('fs-active');
+        btn.textContent = '⛶ Celá obr.';
+        window.scrollTo(0, state.savedScrollY);
+      }
+    }
+
     function toggleTableOrientation() {
       state.tableRowsAreLen = !state.tableRowsAreLen;
       updateFlipBtnLabel();
@@ -2061,6 +2188,11 @@
           `d = ${fmtNum(d)} cm × L = ${fmtNum(l)} m · presne ${fmt(vExact, 3)} m³${barkTxt} · ${fmt(price, 2)} €`;
         hitBox.classList.remove('hidden');
 
+        const fsBar = document.getElementById('fsHitBar');
+        document.getElementById('fsHitInfo').innerHTML =
+          `<strong>${fmt(vTab, 2)} m³</strong> d=${fmtNum(d)} cm × L=${fmtNum(l)} m (${fmt(price, 2)} €)`;
+        fsBar.classList.add('visible');
+
         if (shouldScroll) {
           const exactCell = document.querySelector('#kubTable td.cell-exact');
           if (exactCell) {
@@ -2070,6 +2202,7 @@
       } else {
         state.selectedHit = null;
         hitBox.classList.add('hidden');
+        document.getElementById('fsHitBar').classList.remove('visible');
         if (shouldScroll) {
           if (!isNaN(d) && d > 0) {
             const target = state.tableRowsAreLen
@@ -2096,11 +2229,13 @@
       document.getElementById('searchL').value = '';
       state.selectedHit = null;
       document.getElementById('searchHitBox').classList.add('hidden');
+      document.getElementById('fsHitBar').classList.remove('visible');
       buildTable();
     }
 
     // --- Navigation ---
     function switchTabByName(name) {
+      if (state.tableFullscreen) toggleTableFullscreen(false);
       ['calc', 'table', 'list'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
         document.getElementById('nav-' + t).classList.toggle('active', t === name);
@@ -2163,6 +2298,9 @@
     document.getElementById('d2Input').addEventListener('input', updatePreview);
     document.getElementById('searchD').addEventListener('input', () => updateTableSearch(true));
     document.getElementById('searchL').addEventListener('input', () => updateTableSearch(true));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.tableFullscreen) toggleTableFullscreen(false);
+    });
 
     // --- Init ---
     loadState();
