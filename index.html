@@ -739,10 +739,11 @@
       position: sticky;
       left: 0;
       z-index: 6;
-      background: var(--card-alt);
+      background-color: var(--card-alt) !important;
       font-weight: 800;
       color: var(--primary);
       border-right: 2px solid var(--border);
+      box-shadow: 2px 0 4px rgba(0, 0, 0, 0.06);
     }
 
     body.dark tbody td:first-child {
@@ -754,38 +755,38 @@
     }
 
     tbody td.cell-val:hover {
-      background: var(--primary-soft);
+      background-color: var(--primary-soft);
     }
 
     /* Solid opaque backgrounds so scrolling cells NEVER bleed behind sticky first column */
     tbody tr.guide-row td:not(.cell-exact) {
-      background: var(--guide-bg);
+      background-color: var(--guide-bg);
     }
 
     tbody tr.guide-row td:first-child {
-      background: var(--guide-sticky-bg);
+      background-color: var(--guide-sticky-bg) !important;
     }
 
     td.guide-col:not(.cell-exact) {
-      background: var(--guide-bg);
+      background-color: var(--guide-bg);
     }
 
     tbody tr.row-match td:not(.cell-exact) {
-      background: var(--primary-soft) !important;
+      background-color: var(--primary-soft) !important;
     }
 
     td.col-match:not(.cell-exact) {
-      background: var(--primary-soft) !important;
+      background-color: var(--primary-soft) !important;
       color: var(--text);
     }
 
     thead th.col-match {
-      background: var(--accent) !important;
+      background-color: var(--accent) !important;
       color: #fff !important;
     }
 
     td.cell-exact {
-      background: var(--accent) !important;
+      background-color: var(--accent) !important;
       color: #fff !important;
       font-weight: 900;
       box-shadow: inset 0 0 0 2px #fff;
@@ -2320,8 +2321,16 @@
     renderAllLists();
 
     if ('serviceWorker' in navigator) {
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
   </script>
